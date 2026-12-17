@@ -23,6 +23,15 @@ import { SITE_TITLE } from "../config";
       </code>
       <ul class="grid sm:grid-cols-2 md:grid-cols-3 gap-2">
         <ProjectCard
+          title="Splendor re-make"
+          description={`I made a web-based implementation of the board game Splendor. It is implemented with SvelteKit, using WebSockets for live player-server communication, and Postgres through Drizzle ORM for persistence, allowing the game to be enjoyed in both a live and asynchronous fashion. For now you'll need to know the rules already if you want to play.`}
+          image={{
+            src: "https://cdn.simon-green.dev/projects/splendor.webp",
+            alt: 'The OpenGraph image for a new game link to my Splendor re-make. The text "You\'re invited! Click to join!" appears above a slanted, tiling grid of cards from the game.',
+          }}
+          link={{ href: "https://splendor.simon-green.dev" }}
+        />
+        <ProjectCard
           title="Tile game (Azul)"
           description={`I made a web-based implementation of the board game Azul. It is implemented with Vue and Express, using WebSockets for communication between players and the server, making the game playable in real-time across the internet.
           You can try it out with a friend or colleague, or just with two or more tabs on different profiles.`}

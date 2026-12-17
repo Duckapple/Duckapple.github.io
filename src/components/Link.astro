@@ -3,7 +3,7 @@ import { Icon } from "astro-icon/components";
 
 export interface Props extends astroHTML.JSX.AnchorHTMLAttributes {
   fallback?: string;
-  noIcon?: boolean;
+  noIcon?: boolean | "print";
 }
 
 const { href, class: className, fallback, noIcon, ...props } = Astro.props;
@@ -14,8 +14,11 @@ const { host: newHost } = new URL(href || "", origin);
 const isExt = host !== newHost; // && !newHost.includes("simon-green");
 const isActive = href === pathname || href === pathname.replace(/\/$/, "");
 // FML this formatting grrr
+const renderIcon = !noIcon || noIcon === "print";
+const iconClass = noIcon === "print" ? " print:hidden" : "";
 ---
 
+<!-- prettier-ignore -->
 <a
   class:list={[
     className,
@@ -30,9 +33,9 @@ const isActive = href === pathname || href === pathname.replace(/\/$/, "");
   ><span class="group-hover:underline"><slot /></span><span
     class="hidden">{fallback ?? href}</span
   >{
-    isExt && !noIcon && (
+    isExt && renderIcon && (
       <Icon
-        class="size-4 inline ml-1 -mt-1"
+        class={"size-4 inline ml-1 -mt-1" + iconClass}
         name="mdi:open-in-new"
       />
     )

@@ -35,16 +35,15 @@ const hasPII =
             Simon Green Kristensen
           </h1>
           <p class="sm:pl-4">
-            Full-stack engineer with a Master's in Computer Science and 2 years
-            of part-time, startup experience. I enjoy working with new and
-            exciting web technologies, but have experience with TypeScript,
-            React and TailwindCSS. I am adaptable and a fast learner, which
-            helps me find problems in my own and other's code before actual
-            problems show up. I love developing ways to make life easier for
-            myself and others, which usually leads me to software analysis and
-            web development projects. I have spent a lot of time honing my
-            skills with hobby projects, which includes a command-line tool for
-            competitive programming and web-based games.
+            Full-stack engineer with a Master's in Computer Science and 5 years
+            in startups (3+ full-time). I enjoy working with new and exciting
+            web technologies, and have experience with TypeScript, React, Svelte
+            and TailwindCSS. I am adaptable and a fast learner, which helps me
+            find problems in my own and others code before actual problems show
+            up. I love developing ways to make life easier for myself and
+            others, which usually leads me to software analysis and web
+            development projects. I have spent a lot of time honing my skills
+            with hobby projects, which includes mostly web-based games.
           </p>
         </div>
         <details
@@ -77,6 +76,7 @@ const hasPII =
               id="linkedin"
               href="https://www.linkedin.com/in/simon-g-k/"
               fallback="linkedin.com/in/simon-g-k"
+              noIcon="print"
             >
               {"LinkedIn"}
             </Link>
@@ -84,6 +84,7 @@ const hasPII =
               href="https://github.com/Duckapple"
               class="print:tracking-tight"
               fallback="github.com/Duckapple"
+              noIcon="print"
             >
               {"GitHub"}
             </Link>
@@ -109,30 +110,30 @@ const hasPII =
         </div>
         <ExperienceItem
           anchor="computer-science"
-          title="Msc: Computer Science (Software Analysis)"
+          title="MSc: Computer Science (Software Analysis)"
           link="https://itu.dk/"
           linkText="IT University of Copenhagen"
           timespan="Sep '21 – Jul '23"
-          tags="Coq, Formal Verification, Scala, Software Analysis, Idris, OCaml, C++, Electronics, Systems Performance, MDSE"
+          tags="Software Analysis, OCaml, C++, Electronics, Formal Verification, Systems Performance, MDSE"
         >
           <p class="pb-2">
-            During my studies, I took courses on software analysis, the art of
-            trying to find errors and problems in programs via analysis, which
-            often involves new and exciting type systems. These include Program
-            Verification, Advanced Software Analysis, and Modelling Systems
-            Languages, as well as a research project and the thesis.
+            For my specialization, I took courses on software analysis, learning
+            about advanced and exciting type systems. These courses include
+            Program Verification, Advanced Software Analysis, and Modelling
+            Systems Languages.
           </p>
+          <!-- prettier-ignore -->
           <p class="pb-2">
             The thesis itself was about providing a code completion/suggestion
-            ranking algorithm for the formal verification system Coq. The type
-            system for Coq is very expansive, which provides opportunities for
+            ranking algorithm for the formal verification system Coq (now Rocq). The type
+            system for Rocq is very expansive, which provides opportunities for
             more specific suggestions, at the cost of low performance due to
-            having to compare types. Our work can be found on{" "}
-            <Link href="https://github.com/coq-community/vscoq">
-              {"the VSCoq project"}
+            having to compare types. Our thesis can be read on{" "}
+            <Link href="https://github.com/Jakobis/vscoqComparison/blob/main/Expanding_Coq_with_Type_Aware_Code_Completion.pdf">
+              {"GitHub"}
             </Link>.
           </p>
-          <p>
+          <!-- <p>
             Other cool courses:
             <ul class="list-disc pl-6">
               <li>
@@ -149,20 +150,21 @@ const hasPII =
                 how the hardware works.
               </li>
             </ul>
-          </p>
+          </p> -->
         </ExperienceItem>
         <ExperienceItem
           anchor="software-development"
-          title="Bsc: Software Development"
+          title="BSc: Software Development"
           link="https://itu.dk/"
           linkText="IT University of Copenhagen"
           timespan="Sep '18 – Jul '21"
-          tags="C#, .NET, TypeScript, Web Design, CSS, C, SQL, Multithreading, Reactivity, Scrum, Java, JavaScript, Business Processes, HTML"
+          tags="C, SQL, C#, TypeScript, Web Design, Reactivity, BusinessProcesses, Multithreading"
         >
+          <!-- tags="C#, .NET, TypeScript, Web Design, CSS, C, SQL, Multithreading, Reactivity, Scrum, Java, JavaScript, Business Processes, HTML" -->
           <p class="pb-2">
-            Learned to program in multiple languages and paradigms using
-            different design patterns. This was combined with courses on team
-            collaboration, preliminary analysis, DevOps, design, and more.
+            Learned to develop software in multiple languages and paradigms
+            using different design patterns. This was combined with courses on
+            team collaboration, preliminary analysis, DevOps, design, and more.
           </p>
           <p class="pb-2">
             One of my favourite courses was Programs As Data. Getting into the
@@ -170,13 +172,13 @@ const hasPII =
             seeing how to perform operations on the syntax tree and optimising
             languages.
           </p>
-          <p>
+          <!-- <p>
             My final project was on creating an imperative-style programming
             language with reactive elements. Together with my mate Jonas
             Lindenskov, we implemented the language in C#, creating a neat proof
             of concept. It is accessible on our Github Organisation
             <Link href="https://github.com/jolnsigkitu">jolnsigkitu</Link>.
-          </p>
+          </p> -->
         </ExperienceItem>
       </section>
       <section class="order-1">
@@ -191,54 +193,58 @@ const hasPII =
         </div>
         <ExperienceItem
           anchor="ocean"
-          title="Full-Stack Software Developer"
+          title={[
+            { title: "Frontend Team Lead", span: "Jan '25 - Now" },
+            {
+              title: "Full-Stack Software Developer",
+              span: "May '24 - Dec '24",
+            },
+          ]}
           link="https://ocean.io/"
           linkText="Ocean.io"
-          timespan="May '24 – Now"
-          tags="React, NextJS, Svelte 5, TypeScript, Tailwind, Astro, MobX, Go, Python, SFDC, HubSpot"
+          tags="Svelte, TypeScript, Tailwind, Astro, Python, gRPC, PostgreSQL, Elasticsearch, Salesforce, HubSpot"
         >
           <p>
-            Ocean.io is a platform for finding best-fit customers for your B2B
-            sales, and for finding contact information of the right people to
-            contact. I am primarily working on the frontend, but I also am
-            getting into the backend in Python and Go. So far, I have been
-            responsible for implementing a re-design of the company info
-            sidebar, and for tracking down and squashing bugs.
+            Ocean.io is a platform for finding best-fit customers for B2B sales
+            teams, and for finding contact information of the right people to
+            contact. After joining, I led the effort to migrate our frontend
+            platform to Svelte from React, building sustainable abstractions and
+            architecture for filtering in our search page. Since, I have worked
+            on billing,
           </p>
         </ExperienceItem>
         <ExperienceItem
           anchor="unhaze"
           title="Full-Stack Software Developer"
-          link="https://unhaze.ai/"
           linkText="Unhaze"
           timespan="Sep '23 – Apr '24"
-          tags="TypeScript, React, Tailwind, tRPC, PostgreSQL, NodeJS, Express, Pulumi, Prisma, Drizzle, DevOps, DBT, Mage.ai, Docker, S3, SFDC, HubSpot"
+          tags="TypeScript, React, Tailwind, tRPC, PostgreSQL, Pulumi, Prisma, Drizzle, DevOps, S3, Salesforce, HubSpot"
         >
           <p>
             Unhaze was a platform for lead generation and prioritization based
             on the companies in your CRM. As a full-stack developer, I was
-            responsible for every part except the machine learning models:
+            responsible for every part except the machine learning systems:
             frontend, backend, database maintenance, CRM integrations, data
-            engineering, and DevOps. We managed to create a banger product and
-            amazing team-work, but we were unfortunately trying to compete in a
-            market that got saturated around us.
+            engineering, and DevOps. Unfortunately, the operation wound down in
+            Apr '24.
           </p>
         </ExperienceItem>
         <ExperienceItem
           anchor="firmnav"
-          title="Full-Stack Software Developer"
-          link="https://firmnav.com/"
+          title="Full-Stack Software Developer (part-time)"
+          link="https://www.linkedin.com/company/firmnav/"
           linkText="Firmnav"
           timespan="Jul '20 – Jul '22"
-          tags="TypeScript, React, Tailwind, GraphQL, PostgreSQL, NodeJS, Express, Pulumi, TypeORM, DevOps, Docker, DigitalOcean, S3"
+          tags="TypeScript, React, Tailwind, GraphQL, PostgreSQL, Pulumi, TypeORM, DevOps, DigitalOcean, S3"
         >
           <p>
             Firmnav was a company database and search engine when I worked
-            there. My role was full-stack software development on a fin-tech
-            SaaS TypeScript web app with Express backend and NodeJS pipeline. I
-            was responsible for benchmark visualisations, HubSpot and SalesForce
-            CRM integrations, data layout selector, company relationship
-            visualisations, and general platform improvements and bug fixes.
+            there. My role was part-time full-stack software development on a
+            fin-tech SaaS TypeScript web app with Express backend and NodeJS
+            pipeline. I was responsible for benchmark visualisations, HubSpot
+            and Salesforce CRM integrations, data layout selector, company
+            relationship visualisations, and general platform improvements and
+            bug fixes.
           </p>
         </ExperienceItem>
         <ExperienceItem
@@ -255,33 +261,17 @@ const hasPII =
           </p>
           <p>
             I have been a teaching assistant for 7 courses:
-            <ul class="list-disc sm:list-none pl-6 sm:pl-0">
-              <span title="Jan - Jul '20">Algorithms and Data Structures</span>,
-              <span title="Jan - Jul '20">
-                Systematic Design of User Interfaces,
-              </span>
-              <span title="Seb - Dec '20">Mobile and Distributed Systems</span>,
-              <span title="Seb - Dec '22">Algorithm Design</span>,
-              <span title="Seb - Dec '22">Advanced Programming</span>,
-              <span title="Jan - Jul '23">Functional Programming</span>, and
-              <span title="Jan - Jul '23">
-                Introduction to Artificial Intelligence
-              </span>.
-            </ul>
-          </p>
-        </ExperienceItem>
-        <ExperienceItem
-          anchor="analog-barista"
-          title="Volunteer Barista"
-          link="https://cafeanalog.dk/"
-          linkText="Café Analog"
-          timespan="Sep '22 – Jul '23"
-          tags="Espresso, Latte, Board Games"
-        >
-          <p>
-            I volunteered as a barista at the student café at my university,
-            both to learn more about coffee and to get to know more of my fellow
-            students.
+            <span title="Jan - Jul '20">Algorithms and Data Structures,</span>
+            <span title="Jan - Jul '20">
+              Systematic Design of User Interfaces,
+            </span>
+            <span title="Sep - Dec '20">Mobile and Distributed Systems,</span>
+            <span title="Sep - Dec '22">Algorithm Design,</span>
+            <span title="Sep - Dec '22">Advanced Programming,</span>
+            <span title="Jan - Jul '23">Functional Programming,</span> and
+            <span title="Jan - Jul '23">
+              Introduction to Artificial Intelligence.
+            </span>
           </p>
         </ExperienceItem>
       </section>
@@ -295,35 +285,57 @@ const hasPII =
             Projects
           </h2>
         </div>
+        <div class="flex">
+          <div class="sm:w-64 flex-shrink-0 sm:bg-lime-50 sm:dark:bg-lime-900 sm:mr-4"></div>
+          <p class="block w-full pb-2 px-2 sm:px-0">
+            As a rule-of-thumb, my projects are open-source and can be accessed
+            on my
+            <Link
+              href="https://github.com/Duckapple"
+              class="print:tracking-tight"
+              fallback="github.com/Duckapple"
+              noIcon="print"
+            >
+              {"GitHub"}
+            </Link>
+          </p>
+        </div>
+
+        <ExperienceItem
+          anchor="splendor"
+          title="Splendor re-make"
+          link="https://splendor.simon-green.dev"
+          tags="Svelte, PostgreSQL, Drizzle ORM, WebSockets, TailwindCSS"
+        >
+          <p>
+            I made a web-based implementation of the board game
+            <!-- prettier-ignore -->
+            <Link
+              href="https://boardgamegeek.com/boardgame/148228/splendor"
+              fallback="Splendor"
+            >
+              {"Splendor"}
+            </Link>. It is implemented with SvelteKit, using WebSockets for live
+            player-server communication, and Postgres through Drizzle ORM for
+            persistence.
+          </p>
+        </ExperienceItem>
         <ExperienceItem
           title="Tile Game"
           anchor="tile-game"
           link="https://tile-game.simon-green.dev"
-          tags="Vue, Express, WebSockets, Tailwind"
+          tags="Vue, Express, WebSockets, TailwindCSS"
         >
           <p>
-            I made a web-based implementation of the board game{" "}
+            I made a web-based implementation of the board game
+            <!-- prettier-ignore -->
             <Link
               href="https://boardgamegeek.com/boardgame/230802/azul"
               fallback="Azul"
             >
               {"Azul"}
-            </Link>.
-            It is implemented with Vue and Express, using WebSockets for
-            communication between players and the server.
-          </p>
-        </ExperienceItem>
-        <ExperienceItem
-          anchor="color-picker"
-          title="Color Picker"
-          link="https://color-picker.simon-green.dev"
-          tags="JavaScript, Web"
-        >
-          <p>
-            I wanted to be able to extract the colors used in my favourite text
-            editor theme, and therefore I made this little tool. It accepts a
-            text snippet, and attempts to extract all colors used in the text,
-            using small swatches to display them to the user.
+            </Link>. It is implemented with Vue and Express, using WebSockets
+            for communication between players and the server.
           </p>
         </ExperienceItem>
         <ExperienceItem
@@ -334,7 +346,7 @@ const hasPII =
           tags="Python, CLI, Competitive Programming"
         >
           <p>
-            Kat is a tool for retrieveing, testing and submitting problems to
+            Kat is a tool for retrieving, testing and submitting problems to
             <Link href="https://open.kattis.com">Kattis</Link>, a code challenge
             platform. It can help in getting contest data, organises your
             solutions, and helps you in helping yourself troubleshoot your
@@ -350,6 +362,20 @@ const hasPII =
             Hobbies
           </h2>
         </div>
+        <ExperienceItem
+          anchor="analog-barista"
+          title="Volunteer Barista"
+          link="https://cafeanalog.dk/"
+          linkText="Café Analog"
+          timespan="Sep '22 – Jul '23"
+          tags="Espresso, Latte, Board Games"
+        >
+          <p>
+            I volunteered as a barista at the student café at my university,
+            both to learn more about coffee and to get to know more of my fellow
+            students.
+          </p>
+        </ExperienceItem>
         <ExperienceItem anchor="coffee" title="Coffee" hidden>
           <p>
             I love the taste of coffee, I love the process of making coffee, I
@@ -357,7 +383,7 @@ const hasPII =
             espresso machine with a steamer is closer to a need than a want.
           </p>
         </ExperienceItem>
-        <ExperienceItem
+        <!-- <ExperienceItem
           anchor="bouldering"
           title="Bouldering"
           tags="Problem Solving, Fitness"
@@ -369,7 +395,7 @@ const hasPII =
             boulders. I went with the same crew to get certified for top-rope
             climbing, which I'm looking forward to doing more.
           </p>
-        </ExperienceItem>
+        </ExperienceItem> -->
         <ExperienceItem
           anchor="keyboards"
           title="Keyboards"
@@ -384,14 +410,7 @@ const hasPII =
             inbuild trackball for light navigation while using it, all
             hand-soldered with wires and diodes, this keyboard is my dream
             build. -->
-            <br />
-            It is not finished yet, but it will be Soon&trade;.
           </p>
-          <aside class={aside}>
-            Can you call it a hobby if you only have 1.5 keyboards?
-            <br />I suppose non-hobbyists would have a whole number of keyboards
-            in their possesion...
-          </aside>
         </ExperienceItem>
         <ExperienceItem
           anchor="3d-printing"
