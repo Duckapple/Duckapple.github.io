@@ -8,7 +8,7 @@ import ExperienceItem from "../components/ExperienceItem.astro";
 
 const bd = Math.floor(
   (new Date().valueOf() - new Date("1999-03-16").valueOf()) /
-    (1000 * 60 * 60 * 24 * 365)
+    (1000 * 60 * 60 * 24 * 365),
 );
 const aside = "text-sm text-gray-500 dark:text-gray-400";
 const hasPII =
@@ -20,13 +20,13 @@ const hasPII =
   <head>
     <BaseHead
       title={"CV | " + SITE_TITLE}
-      description={bd +
-        " y/o full-stack dev from Denmark, cand.scient in Computer Science, coffee lover"}
+      description={
+        bd +
+        " y/o full-stack dev from Denmark, cand.scient in Computer Science, coffee lover"
+      }
     />
   </head>
-  <body
-    class="min-h-screen md:flex print:flex flex-col items-center dark:bg-zinc-800"
-  >
+  <body class="min-h-screen md:flex print:flex flex-col items-center dark:bg-zinc-800">
     <Header title={SITE_TITLE} class="md:max-w-6xl px-4 print:hidden" />
     <main class="md:max-w-6xl py-2 md:p-4 print:py-0 flex flex-col">
       <div class="md:flex print:flex flex-col sm:flex-row-reverse px-2 sm:px-0">
@@ -52,58 +52,54 @@ const hasPII =
           open
           class="flex flex-col sm:px-4 pt-4 w-full sm:w-64 flex-shrink-0 sm:bg-lime-50 sm:dark:bg-lime-900 print:pt-2"
         >
-          <summary class="font-bold cursor-pointer sm:hidden"
-            >Contact info and links</summary
-          >
-          <a
-            class="text-lime-700 dark:text-lime-300 hover:underline"
-            href="mailto:me@simon-green.dev">me@simon-green.dev</a
-          >
-          {
-            hasPII && (
+          <summary class="font-bold cursor-pointer sm:hidden">
+            Contact info and links
+          </summary>
+          <div class="flex flex-col">
+            <Link href="mailto:me@simon-green.dev" noIcon>
+              me@simon-green.dev
+            </Link>
+            {hasPII && (
               <>
-                <a
-                  class="text-lime-700 dark:text-lime-300 hover:underline"
+                <Link
                   id="phone"
                   href={"tel:+45 " + import.meta.env.PUBLIC_TELEPHONE}
+                  noIcon
                 >
                   +45 {import.meta.env.PUBLIC_TELEPHONE}
-                </a>
+                </Link>
                 <span class="tracking-tight" id="address">
                   {import.meta.env.PUBLIC_ADDRESS}
                 </span>
               </>
-            )
-          }
-          <Link
-            id="linkedin"
-            href="https://www.linkedin.com/in/simon-g-k/"
-            fallback="linkedin.com/in/simon-g-k"
-          >
-            {"LinkedIn"}
-          </Link>
-          <Link
-            href="https://github.com/Duckapple"
-            class="print:tracking-tight"
-            fallback="github.com/Duckapple"
-          >
-            {"GitHub"}
-          </Link>
-          <Link
-            href="/projects"
-            class="print:tracking-tight"
-            fallback="simon-green.dev/projects"
-          >
-            {"Projects"}
-          </Link>
+            )}
+            <Link
+              id="linkedin"
+              href="https://www.linkedin.com/in/simon-g-k/"
+              fallback="linkedin.com/in/simon-g-k"
+            >
+              {"LinkedIn"}
+            </Link>
+            <Link
+              href="https://github.com/Duckapple"
+              class="print:tracking-tight"
+              fallback="github.com/Duckapple"
+            >
+              {"GitHub"}
+            </Link>
+            <Link
+              href="/projects"
+              class="print:tracking-tight"
+              fallback="simon-green.dev/projects"
+            >
+              {"Projects"}
+            </Link>
+          </div>
         </details>
       </div>
       <section class="order-2">
         <div class="flex">
-          <div
-            class="sm:w-64 flex-shrink-0 sm:bg-lime-50 sm:dark:bg-lime-900 sm:mr-4"
-          >
-          </div>
+          <div class="sm:w-64 flex-shrink-0 sm:bg-lime-50 sm:dark:bg-lime-900 sm:mr-4"></div>
           <h2
             id="education"
             class="block w-full text-2xl pt-6 pb-2 px-2 sm:px-0"
@@ -131,9 +127,8 @@ const hasPII =
             ranking algorithm for the formal verification system Coq. The type
             system for Coq is very expansive, which provides opportunities for
             more specific suggestions, at the cost of low performance due to
-            having to compare types. Our work can be found on <Link
-              href="https://github.com/coq-community/vscoq"
-            >
+            having to compare types. Our work can be found on{" "}
+            <Link href="https://github.com/coq-community/vscoq">
               {"the VSCoq project"}
             </Link>.
           </p>
@@ -186,10 +181,7 @@ const hasPII =
       </section>
       <section class="order-1">
         <div class="flex">
-          <div
-            class="sm:w-64 flex-shrink-0 sm:bg-lime-50 sm:dark:bg-lime-900 sm:mr-4"
-          >
-          </div>
+          <div class="sm:w-64 flex-shrink-0 sm:bg-lime-50 sm:dark:bg-lime-900 sm:mr-4"></div>
           <h2
             id="experience"
             class="block w-full text-2xl pt-6 pb-2 px-2 sm:px-0"
@@ -260,39 +252,21 @@ const hasPII =
           <p class="pb-2 inline-block" slot="summary">
             I have led exercise classes, corrected assignments, and helped
             students get through the courses.
-          </p><p>
+          </p>
+          <p>
             I have been a teaching assistant for 7 courses:
             <ul class="list-disc sm:list-none pl-6 sm:pl-0">
-              <li class="flex-shrink-0" title="Jan - Jul '20">
-                <span class="font-bold">Algorithms and Data Structures</span> teaching
-                theoretical worst-case performance of sorting and such,
-              </li>
-              <li class="flex-shrink-0" title="Jan - Jul '20">
-                <span class="font-bold"
-                  >Systematic Design of User Interfaces</span
-                > teaching about web design and technologies,
-              </li>
-              <li class="flex-shrink-0" title="Seb - Dec '20">
-                <span class="font-bold">Mobile and Distributed Systems</span> teaching
-                networking and threading with Java,
-              </li>
-              <li class="flex-shrink-0" title="Seb - Dec '22">
-                <span class="font-bold">Algorithm Design</span> teaching about dynamic
-                programming, min-cut max-flow, and whether P = NP,
-              </li>
-              <li class="flex-shrink-0" title="Seb - Dec '22">
-                <span class="font-bold">Advanced Programming</span> teaching about
-                Monads in 7 different ways in Scala,
-              </li>
-              <li class="flex-shrink-0" title="Jan - Jul '23">
-                <span class="font-bold">Functional Programming</span> teaching functional
-                programming with F#, and
-              </li>
-              <li class="flex-shrink-0" title="Jan - Jul '23">
-                <span class="font-bold"
-                  >Introduction to Artificial Intelligence</span
-                > teaching &alpha;&beta;-minimax, binary decision diagrams, etc.
-              </li>
+              <span title="Jan - Jul '20">Algorithms and Data Structures</span>,
+              <span title="Jan - Jul '20">
+                Systematic Design of User Interfaces,
+              </span>
+              <span title="Seb - Dec '20">Mobile and Distributed Systems</span>,
+              <span title="Seb - Dec '22">Algorithm Design</span>,
+              <span title="Seb - Dec '22">Advanced Programming</span>,
+              <span title="Jan - Jul '23">Functional Programming</span>, and
+              <span title="Jan - Jul '23">
+                Introduction to Artificial Intelligence
+              </span>.
             </ul>
           </p>
         </ExperienceItem>
@@ -313,10 +287,7 @@ const hasPII =
       </section>
       <section class="order-3">
         <div class="flex">
-          <div
-            class="sm:w-64 flex-shrink-0 sm:bg-lime-50 sm:dark:bg-lime-900 sm:mr-4"
-          >
-          </div>
+          <div class="sm:w-64 flex-shrink-0 sm:bg-lime-50 sm:dark:bg-lime-900 sm:mr-4"></div>
           <h2
             id="projects"
             class="block w-full text-2xl pt-6 pb-2 px-2 sm:px-0"
@@ -331,13 +302,15 @@ const hasPII =
           tags="Vue, Express, WebSockets, Tailwind"
         >
           <p>
-            I made a web-based implementation of the board game <Link
+            I made a web-based implementation of the board game{" "}
+            <Link
               href="https://boardgamegeek.com/boardgame/230802/azul"
               fallback="Azul"
             >
               {"Azul"}
-            </Link>. It is implemented with Vue and Express, using WebSockets
-            for communication between players and the server.
+            </Link>.
+            It is implemented with Vue and Express, using WebSockets for
+            communication between players and the server.
           </p>
         </ExperienceItem>
         <ExperienceItem
@@ -372,10 +345,7 @@ const hasPII =
       </section>
       <section class="order-4">
         <div class="flex">
-          <div
-            class="sm:w-64 flex-shrink-0 sm:bg-lime-50 sm:dark:bg-lime-900 sm:mr-4"
-          >
-          </div>
+          <div class="sm:w-64 flex-shrink-0 sm:bg-lime-50 sm:dark:bg-lime-900 sm:mr-4"></div>
           <h2 id="hobbies" class="block w-full text-2xl pt-6 pb-2 px-2 sm:px-0">
             Hobbies
           </h2>
@@ -408,7 +378,8 @@ const hasPII =
           <p class="pb-1">
             I have spent a lot of time tweaking and perfecting the
             functionality, look, and feel, of my homemade black-and-gray split
-            ergonomic keyboard, based on the Dactyl-Manuform. <!-- Built with lubed and filmed
+            ergonomic keyboard, based on the Dactyl-Manuform.{" "}
+            <!-- Built with lubed and filmed
             Kailh Palias, adorned with blank DSA-profile keycaps, and with an
             inbuild trackball for light navigation while using it, all
             hand-soldered with wires and diodes, this keyboard is my dream
@@ -418,9 +389,8 @@ const hasPII =
           </p>
           <aside class={aside}>
             Can you call it a hobby if you only have 1.5 keyboards?
-            <br />
-            I suppose non-hobbyists would have a whole number of keyboards in their
-            possesion...
+            <br />I suppose non-hobbyists would have a whole number of keyboards
+            in their possesion...
           </aside>
         </ExperienceItem>
         <ExperienceItem
@@ -430,24 +400,22 @@ const hasPII =
         >
           <p>
             I have an Ender 3 at home I have used to print the aforementioned
-            split ergo keyboard, <!-- my miniature paint holder, a friend's board
+            split ergo keyboard,{" "}
+            <!-- my miniature paint holder, a friend's board
             game organizer, -->
-            among many other nice things and doodads. Being able to design something,
-            and then immediately be able to make a version I can hold in my hand,
-            is so empowering.
+            among many other nice things and doodads. Being able to design
+            something, and then immediately be able to make a version I can hold
+            in my hand, is so empowering.
           </p>
         </ExperienceItem>
         <div class="flex px-2 sm:px-0">
-          <div
-            class="sm:w-64 sm:px-4 pb-6 flex-shrink-0 sm:bg-lime-50 sm:dark:bg-lime-900 sm:mr-4 text-right"
-          >
-          </div>
+          <div class="sm:w-64 sm:px-4 pb-6 flex-shrink-0 sm:bg-lime-50 sm:dark:bg-lime-900 sm:mr-4 text-right"></div>
           <div class="flex flex-col">
             <div>
               <h3 class="text-xl inline">Interests Lightning Round</h3>
               <span class={aside}>
-                &ndash; would take up too much space otherwise</span
-              >
+                &ndash; would take up too much space otherwise
+              </span>
             </div>
             <p>
               Board games, Electronic music, Electronics tinkering, Dancing at
@@ -461,7 +429,7 @@ const hasPII =
     <Footer />
     <script>
       const infoElement = document.getElementById(
-        "info"
+        "info",
       ) as HTMLDetailsElement | null;
       function setOpen() {
         const clientWidth = document.body.clientWidth;

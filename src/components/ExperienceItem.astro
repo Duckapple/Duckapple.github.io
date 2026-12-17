@@ -9,52 +9,62 @@ export interface Props {
   anchor?: string;
   linkText?: string;
   hidden?: boolean;
+  small?: boolean;
 }
 
-const { title, link, linkText, tags, timespan, anchor, hidden } = Astro.props;
+const { title, link, linkText, tags, timespan, anchor, hidden, small } =
+  Astro.props;
 ---
 
 <div class:list={[{ hidden }]}>
   <div class="sm:flex px-2 sm:px-0">
-    <div class="sm:w-64 flex-shrink-0 sm:bg-lime-50 sm:dark:bg-lime-900 mr-4">
-    </div>
+    <div class="sm:w-64 flex-shrink-0 sm:bg-lime-50 sm:dark:bg-lime-900 mr-4"></div>
     <div class="pb-2">
-      {
-        typeof title === "string" ? (
-          <h3 id={anchor} class="text-xl">
-            {title}
-          </h3>
-        ) : (
-          title
-        )
-      }
-      {
-        link ? (
-          <>
-            {linkText && <span class="hidden print:inline">{linkText} ( </span>}
-            <Link href={link}>{linkText ?? link}</Link>
-            {linkText && <span class="hidden print:inline">)</span>}
-          </>
-        ) : (
-          linkText
-        )
-      }
+      {typeof title === "string" ? (
+        <h3 id={anchor} class="text-xl">
+          {title}
+          {link ? (
+            <>
+              <span class="text-sm">at</span>
+              <!-- {linkText && (
+                <span class="hidden print:inline">{linkText} ( </span>
+              )} -->
+              <Link href={link}>
+                {linkText ?? link.replace("https://", "")}
+              </Link>
+              <!-- {linkText && <span class="hidden print:inline">)</span>} -->
+            </>
+          ) : (
+            linkText
+          )}
+        </h3>
+      ) : (
+        title
+      )}
       {timespan && <span class="block">{timespan}</span>}
     </div>
   </div>
   <div class="flex flex-col-reverse sm:flex-row">
-    <div
-      class="sm:w-64 px-2 sm:px-4 pt-1 sm:pt-0 mb-4 pb-2 sm:mb-0 sm:pb-6 flex-shrink-0 bg-lime-50 dark:bg-lime-900 sm:mr-4 sm:text-right"
-    >
-      {
-        tags && (
-          <>
-            <span class="sm:hidden">{"Tags: "}</span>
-            {tags}
-          </>
-        )
-      }
+    <div class="sm:w-64 px-2 sm:px-4 pt-1 sm:pt-0 mb-4 pb-2 sm:mb-0 sm:pb-6 flex-shrink-0 bg-lime-50 dark:bg-lime-900 sm:mr-4 sm:text-right">
+      {tags && (
+        <>
+          <span class="sm:hidden">{"Tags: "}</span>
+          {tags}
+        </>
+      )}
     </div>
-    <div class="px-2 sm:px-0 pb-2 sm:pb-6"><slot /></div>
+    {small ? (
+      <details class="px-2 sm:px-0 pb-2 sm:pb-6">
+        <summary>
+          <slot name="summary" class="flex" />
+        </summary>
+        <slot />
+      </details>
+    ) : (
+      <div class="px-2 sm:px-0 pb-2 sm:pb-6">
+        <slot name="summary" />
+        <slot />
+      </div>
+    )}
   </div>
 </div>

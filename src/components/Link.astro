@@ -19,7 +19,7 @@ const isActive = href === pathname || href === pathname.replace(/\/$/, "");
 <a
   class:list={[
     className,
-    "text-lime-700 dark:text-lime-300 group hover:text-lime-600 dark:hover:text-lime-500",
+    "text-lime-800 dark:text-lime-300 group hover:text-lime-700 dark:hover:text-lime-500",
     { "underline font-bold": isActive },
   ]}
   href={href}
@@ -27,12 +27,12 @@ const isActive = href === pathname || href === pathname.replace(/\/$/, "");
   rel={isExt ? "external noreferrer" : null}
   target={isExt ? "_blank" : null}
   {...props}
-  ><span class="print:hidden group-hover:underline"><slot /></span><span
-    class="hidden print:inline">{fallback ?? href}</span
+  ><span class="group-hover:underline"><slot /></span><span
+    class="hidden">{fallback ?? href}</span
   >{
     isExt && !noIcon && (
       <Icon
-        class="print:hidden size-4 inline ml-1 -mt-1"
+        class="size-4 inline ml-1 -mt-1"
         name="mdi:open-in-new"
       />
     )
