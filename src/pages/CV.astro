@@ -6,10 +6,6 @@ import { SITE_TITLE } from "../config";
 import Link from "../components/Link.astro";
 import ExperienceItem from "../components/ExperienceItem.astro";
 
-const bd = Math.floor(
-  (new Date().valueOf() - new Date("1999-03-16").valueOf()) /
-    (1000 * 60 * 60 * 24 * 365),
-);
 const aside = "text-sm text-gray-500 dark:text-gray-400";
 const hasPII =
   !!import.meta.env.PUBLIC_TELEPHONE && !!import.meta.env.PUBLIC_ADDRESS;
@@ -21,8 +17,7 @@ const hasPII =
     <BaseHead
       title={"CV | " + SITE_TITLE}
       description={
-        bd +
-        " y/o full-stack dev from Denmark, cand.scient in Computer Science, coffee lover"
+        "Full-stack dev from Denmark, Master's in Computer Science, coffee lover"
       }
     />
   </head>
@@ -38,12 +33,9 @@ const hasPII =
             Full-stack engineer with a Master's in Computer Science and 5 years
             in startups (3+ full-time). I enjoy working with new and exciting
             web technologies, and have experience with TypeScript, React, Svelte
-            and TailwindCSS. I am adaptable and a fast learner, which helps me
-            find problems in my own and others code before actual problems show
-            up. I love developing ways to make life easier for myself and
-            others, which usually leads me to software analysis and web
-            development projects. I have spent a lot of time honing my skills
-            with hobby projects, which includes mostly web-based games.
+            and TailwindCSS on the frontend, and Python an Go for the backend. I
+            pick up new domains quickly, as I did with fin-tech and CRM early
+            on, and as I do with AI in my workflow today.
           </p>
         </div>
         <details
@@ -77,6 +69,7 @@ const hasPII =
               href="https://www.linkedin.com/in/simon-g-k/"
               fallback="linkedin.com/in/simon-g-k"
               noIcon="print"
+              class="mt-1"
             >
               {"LinkedIn"}
             </Link>
@@ -99,7 +92,7 @@ const hasPII =
         </details>
       </div>
       <section class="order-2">
-        <div class="flex">
+        <div class="flex print:break-after-avoid print:break-before-page">
           <div class="sm:w-64 flex-shrink-0 sm:bg-lime-50 sm:dark:bg-lime-900 sm:mr-4"></div>
           <h2
             id="education"
@@ -114,7 +107,7 @@ const hasPII =
           link="https://itu.dk/"
           linkText="IT University of Copenhagen"
           timespan="Sep '21 – Jul '23"
-          tags="Software Analysis, OCaml, C++, Electronics, Formal Verification, Systems Performance, MDSE"
+          tags="Software Analysis, OCaml, C++, Formal Verification, Systems Performance"
         >
           <p class="pb-2">
             For my specialization, I took courses on software analysis, learning
@@ -126,7 +119,7 @@ const hasPII =
           <p class="pb-2">
             The thesis itself was about providing a code completion/suggestion
             ranking algorithm for the formal verification system Coq (now Rocq). The type
-            system for Rocq is very expansive, which provides opportunities for
+            system for Rocq is very expressive, which provides opportunities for
             more specific suggestions, at the cost of low performance due to
             having to compare types. Our thesis can be read on{" "}
             <Link href="https://github.com/Jakobis/vscoqComparison/blob/main/Expanding_Coq_with_Type_Aware_Code_Completion.pdf">
@@ -158,7 +151,7 @@ const hasPII =
           link="https://itu.dk/"
           linkText="IT University of Copenhagen"
           timespan="Sep '18 – Jul '21"
-          tags="C, SQL, C#, TypeScript, Web Design, Reactivity, BusinessProcesses, Multithreading"
+          tags="C, SQL, C#, TypeScript, Web Design, Reactivity, Business Processes, Multithreading"
         >
           <!-- tags="C#, .NET, TypeScript, Web Design, CSS, C, SQL, Multithreading, Reactivity, Scrum, Java, JavaScript, Business Processes, HTML" -->
           <p class="pb-2">
@@ -166,19 +159,19 @@ const hasPII =
             using different design patterns. This was combined with courses on
             team collaboration, preliminary analysis, DevOps, design, and more.
           </p>
-          <p class="pb-2">
+          <!-- <p class="pb-2">
             One of my favourite courses was Programs As Data. Getting into the
             internals of compilers and interpreters was exciting, especially
             seeing how to perform operations on the syntax tree and optimising
             languages.
-          </p>
-          <!-- <p>
-            My final project was on creating an imperative-style programming
-            language with reactive elements. Together with my mate Jonas
-            Lindenskov, we implemented the language in C#, creating a neat proof
-            of concept. It is accessible on our Github Organisation
-            <Link href="https://github.com/jolnsigkitu">jolnsigkitu</Link>.
           </p> -->
+          <p>
+            My bachelor project was on creating an imperative-style programming
+            language with reactive elements. Together with my project partner,
+            Jonas Lindenskov, we implemented the language in C#, creating a neat
+            proof of concept. It is accessible on our Github Organisation
+            <Link href="https://github.com/jolnsigkitu">jolnsigkitu</Link>.
+          </p>
         </ExperienceItem>
       </section>
       <section class="order-1">
@@ -194,24 +187,39 @@ const hasPII =
         <ExperienceItem
           anchor="ocean"
           title={[
-            { title: "Frontend Team Lead", span: "Jan '25 - Now" },
+            { title: "Frontend Team Lead", span: "Jan '25 – Now" },
             {
               title: "Full-Stack Software Developer",
-              span: "May '24 - Dec '24",
+              span: "May '24 – Dec '24",
             },
           ]}
           link="https://ocean.io/"
           linkText="Ocean.io"
-          tags="Svelte, TypeScript, Tailwind, Astro, Python, gRPC, PostgreSQL, Elasticsearch, Salesforce, HubSpot"
+          tags="Svelte, TypeScript, Tailwind, Astro, Python, Go, gRPC, PostgreSQL, Elasticsearch, ScyllaDB, Salesforce, HubSpot"
         >
-          <p>
+          <p class="pb-2 inline-block">
             Ocean.io is a platform for finding best-fit customers for B2B sales
-            teams, and for finding contact information of the right people to
-            contact. After joining, I led the effort to migrate our frontend
-            platform to Svelte from React, building sustainable abstractions and
-            architecture for filtering in our search page. Since, I have worked
-            on billing,
+            teams, and for finding the right people to contact.
           </p>
+          <ul class="list-disc pl-6 pt-2">
+            <li>
+              Set the frontend technical direction together with the CTO, and
+              line-manage the frontend developers (1-on-1s, reviews, mentoring).
+            </li>
+            <li>
+              Migrated the frontend from React to Svelte early on, getting rid
+              of tech debt and allowing the team to move faster with reusable
+              abstractions.
+            </li>
+            <li>
+              Built the approval flow and several nodes for the workflow
+              automation system, and worked full-stack on billing.
+            </li>
+            <li>
+              Co-developed the Chrome extension refresh, migrating from React to
+              Svelte to align and reuse components.
+            </li>
+          </ul>
         </ExperienceItem>
         <ExperienceItem
           anchor="unhaze"
@@ -221,13 +229,17 @@ const hasPII =
           tags="TypeScript, React, Tailwind, tRPC, PostgreSQL, Pulumi, Prisma, Drizzle, DevOps, S3, Salesforce, HubSpot"
         >
           <p>
-            Unhaze was a platform for lead generation and prioritization based
-            on the companies in your CRM. As a full-stack developer, I was
-            responsible for every part except the machine learning systems:
-            frontend, backend, database maintenance, CRM integrations, data
-            engineering, and DevOps. Unfortunately, the operation wound down in
-            Apr '24.
+            Unhaze was a platform for lead generation and prioritisation based
+            on the companies in your CRM. Unfortunately, the operation wound
+            down in Apr '24.
           </p>
+          <ul class="list-disc pl-6 pt-2">
+            <li>
+              As one of three developers, built and ran the whole platform
+              except the machine learning systems, from database and CRM
+              integrations to frontend and DevOps.
+            </li>
+          </ul>
         </ExperienceItem>
         <ExperienceItem
           anchor="firmnav"
@@ -238,14 +250,23 @@ const hasPII =
           tags="TypeScript, React, Tailwind, GraphQL, PostgreSQL, Pulumi, TypeORM, DevOps, DigitalOcean, S3"
         >
           <p>
-            Firmnav was a company database and search engine when I worked
-            there. My role was part-time full-stack software development on a
-            fin-tech SaaS TypeScript web app with Express backend and NodeJS
-            pipeline. I was responsible for benchmark visualisations, HubSpot
-            and Salesforce CRM integrations, data layout selector, company
-            relationship visualisations, and general platform improvements and
-            bug fixes.
+            Firmnav was a company database and search engine, designed for
+            finding and showing ownership and funding for all Nordic companies.
           </p>
+          <ul class="list-disc pl-6 pt-2">
+            <li>
+              Built benchmark visualisation and company-relationship views for
+              the platform.
+            </li>
+            <li>
+              Integrated HubSpot and Salesforce so customers could export data
+              in the format they needed.
+            </li>
+            <li>
+              Built the search results table and data layout selector, allowing
+              users to tailor results to their needs.
+            </li>
+          </ul>
         </ExperienceItem>
         <ExperienceItem
           anchor="teaching-assistant"
@@ -274,6 +295,9 @@ const hasPII =
             </span>
           </p>
         </ExperienceItem>
+        <div class="hidden print:flex flex-1" aria-hidden="true">
+          <div class="w-64 flex-shrink-0 bg-lime-50 mr-4 h-[200px]"></div>
+        </div>
       </section>
       <section class="order-3">
         <div class="flex">
@@ -290,20 +314,20 @@ const hasPII =
           <p class="block w-full pb-2 px-2 sm:px-0">
             As a rule-of-thumb, my projects are open-source and can be accessed
             on my
+            <!-- prettier-ignore -->
             <Link
               href="https://github.com/Duckapple"
               class="print:tracking-tight"
               fallback="github.com/Duckapple"
-              noIcon="print"
             >
               {"GitHub"}
-            </Link>
+            </Link>.
           </p>
         </div>
 
         <ExperienceItem
           anchor="splendor"
-          title="Splendor re-make"
+          title="Splendor"
           link="https://splendor.simon-green.dev"
           tags="Svelte, PostgreSQL, Drizzle ORM, WebSockets, TailwindCSS"
         >
@@ -327,15 +351,15 @@ const hasPII =
           tags="Vue, Express, WebSockets, TailwindCSS"
         >
           <p>
-            I made a web-based implementation of the board game
-            <!-- prettier-ignore -->
+            Similarly, I implemented the board game
             <Link
               href="https://boardgamegeek.com/boardgame/230802/azul"
               fallback="Azul"
             >
               {"Azul"}
-            </Link>. It is implemented with Vue and Express, using WebSockets
-            for communication between players and the server.
+            </Link>{" "}
+            with Vue and Express, but only in an ephemeral live session powered
+            by WebSockets.
           </p>
         </ExperienceItem>
         <ExperienceItem
@@ -349,8 +373,8 @@ const hasPII =
             Kat is a tool for retrieving, testing and submitting problems to
             <Link href="https://open.kattis.com">Kattis</Link>, a code challenge
             platform. It can help in getting contest data, organises your
-            solutions, and helps you in helping yourself troubleshoot your
-            solutions by running your own fuzzers.
+            solutions, and helps you troubleshoot your solutions by running your
+            own fuzzers.
           </p>
         </ExperienceItem>
         <!-- Markdown Tables, Coq Suggestions -->
@@ -396,7 +420,7 @@ const hasPII =
             climbing, which I'm looking forward to doing more.
           </p>
         </ExperienceItem> -->
-        <ExperienceItem
+        <!-- <ExperienceItem
           anchor="keyboards"
           title="Keyboards"
           tags="Electronics, CAD, Design"
@@ -405,21 +429,21 @@ const hasPII =
             I have spent a lot of time tweaking and perfecting the
             functionality, look, and feel, of my homemade black-and-gray split
             ergonomic keyboard, based on the Dactyl-Manuform.{" "}
-            <!-- Built with lubed and filmed
+            Built with lubed and filmed
             Kailh Palias, adorned with blank DSA-profile keycaps, and with an
             inbuild trackball for light navigation while using it, all
             hand-soldered with wires and diodes, this keyboard is my dream
-            build. -->
+            build.
           </p>
-        </ExperienceItem>
+        </ExperienceItem> -->
         <ExperienceItem
           anchor="3d-printing"
           title="3D Printing"
           tags="CAD, Design, Manufacturing"
         >
           <p>
-            I have an Ender 3 at home I have used to print the aforementioned
-            split ergo keyboard,{" "}
+            I have an Ender 3 at home I have used to print and make a split ergo
+            keyboard,{" "}
             <!-- my miniature paint holder, a friend's board
             game organizer, -->
             among many other nice things and doodads. Being able to design
@@ -437,11 +461,14 @@ const hasPII =
               </span>
             </div>
             <p>
-              Board games, Electronic music, Electronics tinkering, Dancing at
-              parties, Video games, Cooking, Competitive Programming, Game
-              Development, Math
+              Board games, Electronic music, Electronics tinkering, Keyboards,
+              Dancing at parties, Video games, Cooking, Competitive Programming,
+              Game Development, Math
             </p>
           </div>
+        </div>
+        <div class="hidden print:flex flex-1" aria-hidden="true">
+          <div class="w-64 flex-shrink-0 bg-lime-50 mr-4 h-[40px]"></div>
         </div>
       </section>
     </main>

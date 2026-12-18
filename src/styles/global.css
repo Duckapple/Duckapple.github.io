@@ -4,12 +4,12 @@
   License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
  */
 body {
-	font-family: Verdana, sans-serif;
-	text-align: left;
-	word-wrap: break-word;
-	overflow-wrap: break-word;
-	line-height: 1.5;
-	color: #444;
+  font-family: Verdana, sans-serif;
+  text-align: left;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.5;
+  color: #444;
 }
 h1,
 h2,
@@ -19,85 +19,89 @@ h5,
 h6,
 strong,
 b {
-	color: #222;
+  color: #222;
 }
 nav a {
-	margin-right: 10px;
+  margin-right: 10px;
 }
 textarea {
-	width: 100%;
-	font-size: 16px;
+  width: 100%;
+  font-size: 16px;
 }
 input {
-	font-size: 16px;
+  font-size: 16px;
 }
 content {
-	line-height: 1.6;
+  line-height: 1.6;
 }
 table {
-	width: 100%;
+  width: 100%;
 }
 img {
-	max-width: 100%;
-	height: auto;
+  max-width: 100%;
+  height: auto;
 }
 code,
 kbd {
-	padding: 0.125rem 0.25rem;
-	background-color: #ddd;
-	border-radius: 0.25rem;
-	border: 1px solid #bbb;
-	font-size: 0.75rem;
+  padding: 0.125rem 0.25rem;
+  background-color: #ddd;
+  border-radius: 0.25rem;
+  border: 1px solid #bbb;
+  font-size: 0.75rem;
 }
 kbd {
-	--tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.2), 0 1px 2px -1px rgb(0 0 0 / 0.2);
-  --tw-shadow-colored: 0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);
-  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  --tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.2), 0 1px 2px -1px rgb(0 0 0 / 0.2);
+  --tw-shadow-colored:
+    0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);
+  box-shadow:
+    var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+    var(--tw-shadow);
 }
 pre {
-	padding: 1rem;
+  padding: 1rem;
 }
 pre > code {
-	all: unset;
+  all: unset;
 }
 blockquote {
-	border: 1px solid rgb(161 161 170);
-	color: #222;
-	padding: 0.125rem 0px 0.125rem 1.25rem;
-	margin: 0px;
-	font-style: italic;
+  border: 1px solid rgb(161 161 170);
+  color: #222;
+  padding: 0.125rem 0px 0.125rem 1.25rem;
+  margin: 0px;
+  font-style: italic;
 }
 
 @media (prefers-color-scheme: dark) {
-	body {
-		color: #eee;
-		background-color: rgb(39 39 42);
-	}
-	h1,
-	h2,
-	h3,
-	h4,
-	h5,
-	h6,
-	strong,
-	b {
-		color: #f2f2f2;
-	}
-	code,
-	kbd {
-		background-color: #444;
-		border-color: #999;
-	}
-	blockquote {
-		border: 1px solid rgb(161 161 170);
-		color: #f2f2f2;
-	}
+  body {
+    color: #eee;
+    background-color: rgb(39 39 42);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  strong,
+  b {
+    color: #f2f2f2;
+  }
+  code,
+  kbd {
+    background-color: #444;
+    border-color: #999;
+  }
+  blockquote {
+    border: 1px solid rgb(161 161 170);
+    color: #f2f2f2;
+  }
 }
 
 @page {
-	/* margin: 0.3in; */
-	margin-top: 0.4in;
-	margin-bottom: 0.5in;
-	margin-left: 0.3in;
-	margin-right: 0.3in;
+  /* margin: 0.3in; */
+  margin-top: 0.4in;
+  margin-bottom: 0.5in;
+  margin-left: 0.3in;
+  margin-right: 0.3in;
+  size: A4;
 }
